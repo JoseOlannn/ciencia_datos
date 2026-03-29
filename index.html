@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Data Science Workspace - Tablero Premium de Conocimiento">
+    <title>NexGen Data Science | Workspace</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Inter (UI) y JetBrains Mono (Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Gráficos de fondo ambiental abstractos -->
+    <div class="ambient-glow glow-primary"></div>
+    <div class="ambient-glow glow-secondary"></div>
+    <div class="ambient-glow glow-tertiary"></div>
+    
+    <div class="grid-overlay"></div>
+
+    <div class="app-layout">
+        <!-- Barra de Navegación Lateral (Sidebar / Navbar superior en móvil) -->
+        <nav class="sidebar glass-effect">
+            <div class="sidebar-header">
+                <div class="logo-circle"></div>
+                <h2>NexGen<span class="text-gradient-purple">.DS</span></h2>
+            </div>
+            
+            <p class="sidebar-subtitle">Workspace</p>
+            <ul class="nav-menu">
+                <li><a href="#pandas" class="nav-item active"><span class="icon">🐼</span> Pandas Core</a></li>
+                <li><a href="#matplotlib" class="nav-item"><span class="icon">📈</span> Data Viz</a></li>
+                <li><a href="#sklearn" class="nav-item"><span class="icon">🧠</span> Machine Learning</a></li>
+                <li><a href="#info" class="nav-item"><span class="icon">✨</span> Recursos</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>Sistema en línea</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Header de página -->
+            <header class="page-header">
+                <h1 class="page-title">Python <span class="text-gradient-blue">Data Stack</span></h1>
+                <p class="page-description">Colección curada de fragmentos de código, librerías y estructuras esenciales para el análisis de datos masivos.</p>
+                <div class="stat-badges">
+                    <span class="badge"><span class="badge-dot blue"></span> v1.0.4 Base</span>
+                    <span class="badge"><span class="badge-dot green"></span> 100% Estático</span>
+                    <span class="badge"><span class="badge-dot purple"></span> Modo Oscuro UI</span>
+                </div>
+            </header>
+
+            <!-- Sección PANDAS -->
+            <section id="pandas" class="content-section">
+                <div class="section-badge">import pandas as pd</div>
+                
+                <div class="bento-grid">
+                    <!-- Bento Box 1: Intro -->
+                    <div class="bento-item glass-card span-2 intro-card">
+                        <h3>El motor de los datos 🐼</h3>
+                        <p>Pandas proporciona estructuras extremadamente rápidas y flexibles (Series y DataFrames) diseñadas para trabajar con datos relacionales de forma intuitiva.</p>
+                    </div>
+
+                    <!-- Bento Box 2: Code Window (Carga) -->
+                    <div class="bento-item mac-window span-2">
+                        <div class="mac-header">
+                            <div class="mac-buttons">
+                                <span class="mac-btn close"></span>
+                                <span class="mac-btn min"></span>
+                                <span class="mac-btn max"></span>
+                            </div>
+                            <span class="mac-title">carga_datos.py</span>
+                        </div>
+                        <div class="code-editor">
+                            <span class="c-comment"># Inyección de un CSV a un DataFrame en memoria</span>
+                            <span class="c-keyword">df</span> = pd.read_csv(<span class="c-string">'dataset_ventas_2026.csv'</span>, encoding=<span class="c-string">'utf-8'</span>)
+                            
+                            <span class="c-comment"># Inspección inicial super rápida</span>
+                            <span class="c-method">print</span>(<span class="c-keyword">df</span>.head(<span class="c-number">5</span>))
+                            <span class="c-method">print</span>(<span class="c-keyword">df</span>.info())
+                            <span class="c-method">print</span>(<span class="c-keyword">df</span>.describe())
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 3: Code Window (Limpieza) -->
+                    <div class="bento-item mac-window">
+                        <div class="mac-header">
+                            <div class="mac-buttons"><span class="mac-btn close"></span><span class="mac-btn min"></span><span class="mac-btn max"></span></div>
+                            <span class="mac-title">limpieza.py</span>
+                        </div>
+                        <div class="code-editor">
+                            <span class="c-comment"># Manejo de Nulos</span>
+                            df_clean = <span class="c-keyword">df</span>.dropna()
+                            
+                            <span class="c-keyword">df</span>[<span class="c-string">'edad'</span>].fillna(
+                                <span class="c-keyword">df</span>[<span class="c-string">'edad'</span>].mean(), 
+                                inplace=<span class="c-boolean">True</span>
+                            )
+                        </div>
+                    </div>
+
+                    <!-- Bento Box 4: Code Window (Agrupación) -->
+                    <div class="bento-item mac-window">
+                        <div class="mac-header">
+                            <div class="mac-buttons"><span class="mac-btn close"></span><span class="mac-btn min"></span><span class="mac-btn max"></span></div>
+                            <span class="mac-title">group.py</span>
+                        </div>
+                        <div class="code-editor">
+                            <span class="c-comment"># Agrupaciones SQL-like</span>
+                            ventas_mes = <span class="c-keyword">df</span>.groupby(<span class="c-string">'mes'</span>)[<span class="c-string">'total'</span>].sum()
+                            
+                            <span class="c-keyword">df</span>.sort_values(
+                                by=<span class="c-string">'ingresos'</span>, 
+                                ascending=<span class="c-boolean">False</span>
+                            )
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Sección MATPLOTLIB -->
+            <section id="matplotlib" class="content-section">
+                <div class="section-badge orange">import matplotlib.pyplot as plt</div>
+                
+                <div class="bento-grid">
+                    <!-- Gráfico Simulado Interactivo CSS -->
+                    <div class="bento-item glass-card span-2 chart-display">
+                        <div class="chart-header">
+                            <div>
+                                <h3 class="chart-title">Distribución de Ingresos</h3>
+                                <p class="chart-subtitle"> plt.bar(categorias, valores, color='#8b5cf6')</p>
+                            </div>
+                        </div>
+                        <div class="modern-chart">
+                            <div class="y-axis">
+                                <span>100k</span><span>75k</span><span>50k</span><span>25k</span><span>0</span>
+                            </div>
+                            <div class="chart-bars">
+                                <div class="viz-bar" style="--bar-height: 45%;" data-tooltip="$45,000"></div>
+                                <div class="viz-bar" style="--bar-height: 60%;" data-tooltip="$60,000"></div>
+                                <div class="viz-bar" style="--bar-height: 25%;" data-tooltip="$25,000"></div>
+                                <div class="viz-bar active-viz-bar" style="--bar-height: 92%;" data-tooltip="$92,000"></div>
+                                <div class="viz-bar" style="--bar-height: 70%;" data-tooltip="$70,000"></div>
+                                <div class="viz-bar" style="--bar-height: 85%;" data-tooltip="$85,000"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Snippets Matplotlib -->
+                    <div class="bento-item mac-window span-2">
+                        <div class="mac-header">
+                            <div class="mac-buttons"><span class="mac-btn close"></span><span class="mac-btn min"></span><span class="mac-btn max"></span></div>
+                            <span class="mac-title">dataviz_avanzada.py</span>
+                        </div>
+                        <div class="code-editor">
+                            <span class="c-comment"># Configuración base de gráficos de alta definición</span>
+                            <span class="c-keyword">plt</span>.style.use(<span class="c-string">'dark_background'</span>)
+                            <span class="c-keyword">fig</span>, <span class="c-keyword">ax</span> = <span class="c-keyword">plt</span>.subplots(figsize=(<span class="c-number">10</span>, <span class="c-number">6</span>), dpi=<span class="c-number">300</span>)
+                            
+                            <span class="c-comment"># Gráfico de Dispersión (Scatter) paramétrico</span>
+                            <span class="c-keyword">scatter</span> = <span class="c-keyword">ax</span>.scatter(x=df[<span class="c-string">'PCA1'</span>], y=df[<span class="c-string">'PCA2'</span>], 
+                                         c=df[<span class="c-string">'Cluster'</span>], cmap=<span class="c-string">'viridis'</span>, alpha=<span class="c-number">0.7</span>)
+                            
+                            <span class="c-keyword">ax</span>.set_title(<span class="c-string">'Agrupación de Clientes K-Means'</span>, fontsize=<span class="c-number">14</span>, weight=<span class="c-string">'bold'</span>)
+                            <span class="c-keyword">plt</span>.colorbar(<span class="c-keyword">scatter</span>, label=<span class="c-string">'Clúster Asignado'</span>)
+                            <span class="c-keyword">plt</span>.show()
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Sección SKLEARN -->
+            <section id="sklearn" class="content-section">
+                <div class="section-badge yellow">from sklearn.ensemble import RandomForest</div>
+                
+                <div class="bento-grid">
+                    <div class="bento-item mac-window span-full gradient-border-wrap">
+                        <div class="mac-window-inner">
+                            <div class="mac-header dark">
+                                <div class="mac-buttons"><span class="mac-btn close"></span><span class="mac-btn min"></span><span class="mac-btn max"></span></div>
+                                <span class="mac-title">modelo_predictivo.py</span>
+                            </div>
+                            <div class="code-editor large-code">
+<span class="c-keyword">from</span> sklearn.model_selection <span class="c-keyword">import</span> train_test_split
+<span class="c-keyword">from</span> sklearn.ensemble <span class="c-keyword">import</span> RandomForestClassifier
+<span class="c-keyword">from</span> sklearn.metrics <span class="c-keyword">import</span> accuracy_score, classification_report
+
+<span class="c-comment"># 1. Pipeline: Split de datos (80% Entrenamiento / 20% Prueba)</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X_features, y_target, test_size=<span class="c-number">0.2</span>, random_state=<span class="c-number">42</span>
+)
+
+<span class="c-comment"># 2. Instanciación del Modelo (Ensamble de Árboles)</span>
+modelo_rf = RandomForestClassifier(n_estimators=<span class="c-number">100</span>, max_depth=<span class="c-number">10</span>, n_jobs=<span class="c-number">-1</span>)
+
+<span class="c-comment"># 3. Entrenamiento (Fitting) del modelo a los datos históricos</span>
+modelo_rf.fit(X_train, y_train)
+
+<span class="c-comment"># 4. Predicción en el set de prueba oculto</span>
+predicciones = modelo_rf.predict(X_test)
+
+<span class="c-comment"># 5. Evaluación de Desempeño</span>
+<span class="c-method">print</span>(<span class="c-string">f"Precisión Global: {</span>accuracy_score(y_test, predicciones)<span class="c-string">:.2f}"</span>)
+<span class="c-method">print</span>(classification_report(y_test, predicciones))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
